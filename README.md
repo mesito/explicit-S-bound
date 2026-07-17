@@ -1,35 +1,37 @@
 # explicit-S-bound
 
-Verification scripts for the note **"An improved explicit bound for S(T)"** (M. Ismail).
+Verification scripts for the note **"An explicit bound for S(T) from validated inputs"**
+(M. Ismail).
 
-The note re-derives Trudgian's explicit bound for the argument function S(T) of the
-Riemann zeta-function using the **validated** Hiary–Patel–Yang subconvexity input
-|zeta(1/2+it)| <= 0.618 t^{1/6} log t, in place of the Cheng–Graham / Kusmin–Landau
-input later found to be erroneous. At a numerically selected finite-height parameter
-choice this gives, for T >= e,
+The note gives a complete account of the Backlund--Trudgian derivation for the
+argument function S(T) of the Riemann zeta-function in which EVERY input is
+validated: the Hiary--Patel--Yang subconvexity estimate 0.618 t^{1/6} log t on
+the critical line, and Patel's 2022 estimate on the 1-line (in place of
+Backlund's 1918 log t, which -- contrary to what is sometimes assumed -- was
+never Kusmin--Landau-tainted, so this is an improvement, not a repair). All
+parameter conditions of the method are verified, including R <= 3/2 + eta.
+The result, for T >= e:
 
-    |S(T)| <= 0.1366 log T + 0.1786 loglog T + 1.305.
+    |S(T)| <= 0.1366 log T + 0.1786 loglog T + 1.283        (main)
+    |S(T)| <= 0.112  log T + 0.278  loglog T + 2.332        (Trudgian's parameters)
 
-This is the sharpest bound of any provenance for e <= T <~ 2.13e23; beyond that the
-(input-unreliable) Platt–Trudgian 2015 bound 0.110/0.290/2.290 is numerically smaller.
-It is, to our knowledge, the first explicit S(T) bound resting on a validated
-subconvexity input.
+The main bound is numerically the smallest of any provenance for
+e <= T <= 5.2e23, and the smallest with validated inputs up to 8.6e75.
 
 ## Scripts
-- `verify_kusmin_correction.py` — Trudgian's master inequality (6.1) at his parameters
-  (0.06, 2.08): the formulas, the validation reproducing his published constants
-  (0.111, 0.275, 2.450), and the corrected constant with the HPY input.
-- `verify_optimized_bound.py` — the finite-height choice (0.150, 2.470): the evaluation,
-  the near-optimality check, the small-height computation on [e,32], the applications,
-  and the record window against the full published envelope (incl. Platt–Trudgian 2015).
-- `zeta_zeros.npy` — the first 2000 nontrivial zeta zeros (imaginary parts).
+- `verify_validated_bound.py` -- the master formula with the Patel weight term
+  W log B1: certification against Trudgian's arXiv constants, both evaluations,
+  the two internal weight identities, admissibility, the boundary-input grids
+  (V2)/(V3), thresholds, crossings, applications. ALL PASS.
+- `verify_kusmin_correction.py` -- the historical pipeline of the earlier note
+  (part (i) of the Kusmin--Landau correction alone).
+- `zeta_zeros.npy` -- first 2000 nontrivial zeros (imaginary parts).
 
 ## Note on rigour
-High-precision floating-point computations (mpmath, 25 digits), not certified interval
-arithmetic. They establish reproducibility; the stated constants carry margins absorbing
-the quadrature/rounding error. A fully rigorous certification (Arb/FLINT) is future work.
+High-precision floating-point (mpmath, 25 digits), not certified interval
+arithmetic; constants carry explicit margins. Arb/FLINT certification is
+future work.
 
 ## Run
     pip install mpmath numpy scipy
-    python verify_kusmin_correction.py
-    python verify_optimized_bound.py
+    python verify_validated_bound.py
